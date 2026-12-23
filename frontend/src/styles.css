@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import '@fontsource/source-sans-3/400.css';
+@import '@fontsource/source-sans-3/600.css';
+@import '@fontsource/source-sans-3/700.css';
+
+/* Design tokens from Stitch. Change a colour, size or space here and every screen follows. */
+@theme {
+  --font-sans: 'Source Sans 3', sans-serif;
+
+  --color-primary: #112240;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #091b39;
+  --color-secondary: #1d4ed8;
+  --color-highlight: #fef08a;
+  --color-on-highlight: #0f213d;
+  --color-surface: #ffffff;
+  --color-on-surface: #0f213d;
+  --color-surface-container-low: #f3f4f6;
+  --color-on-surface-variant: #374151;
+  --color-outline: #6b7280;
+  --color-outline-variant: #d1d5db;
+  --color-error: #b91c1c;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #7f1d1d;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-page-mobile: 20px;
+  --spacing-page-desktop: 48px;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 700;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 24px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 20px;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-body-md text-on-surface;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
