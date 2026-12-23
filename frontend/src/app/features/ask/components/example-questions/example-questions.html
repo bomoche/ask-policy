@@ -1,0 +1,14 @@
+<h2 class="mb-sm text-label-md text-on-surface-variant">Example questions</h2>
+<ul class="divide-y divide-outline-variant border-y border-outline-variant">
+  @for (question of questions(); track question) {
+    <li>
+      <button
+        type="button"
+        class="min-h-[52px] w-full px-xs py-sm text-left text-body-md text-secondary underline hover:bg-surface-container-low hover:text-primary sm:text-body-lg"
+        (click)="picked.emit(question)"
+      >
+        {{ question }}
+      </button>
+    </li>
+  }
+</ul>

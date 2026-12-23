@@ -1,0 +1,12 @@
+<article class="flex flex-col gap-sm rounded-md border border-outline-variant bg-surface-container-low p-md sm:p-lg">
+  <h3 class="border-b border-outline-variant pb-sm text-label-md">{{ source().label }}</h3>
+  <p class="pt-xs text-pretty"><app-highlighted-text [segments]="source().segments" /></p>
+  <a
+    [href]="source().pdfUrl"
+    target="_blank"
+    rel="noopener"
+    class="inline-flex min-h-[44px] w-fit items-center text-label-lg text-secondary underline hover:text-primary"
+  >
+    {{ source().pdfLabel }}
+  </a>
+</article>
