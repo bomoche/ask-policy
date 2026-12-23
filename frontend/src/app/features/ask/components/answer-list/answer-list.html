@@ -1,0 +1,17 @@
+@if (incomplete()) {
+  <p class="mb-xl rounded-md border border-outline-variant bg-surface-container-low p-md">
+    Part of this answer was left out because it couldn't be matched to the policy's wording. Check the full policy or
+    ask HR.
+  </p>
+}
+<ul class="flex flex-col gap-2xl">
+  @for (point of points(); track $index) {
+    <li class="grid items-start gap-sm md:grid-cols-12 md:gap-xl">
+      <h2 class="border-t-2 border-primary pt-sm text-body-lg font-bold text-pretty md:col-span-5">{{ point.text }}</h2>
+      <app-policy-source class="md:col-span-7" [source]="point.source" />
+    </li>
+  }
+</ul>
+<p class="mt-2xl border-t border-outline-variant pt-md text-label-sm text-on-surface-variant">
+  Written by AI from the clauses shown. The policy itself always has the final say.
+</p>

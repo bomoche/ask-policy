@@ -1,0 +1,22 @@
+<form class="flex flex-col gap-md sm:flex-row sm:items-start" (submit)="$event.preventDefault(); asked.emit()">
+  <label for="question" class="sr-only">Your policy question</label>
+  <textarea
+    #box
+    id="question"
+    rows="1"
+    maxlength="500"
+    enterkeyhint="go"
+    placeholder="Type a question about a company policy"
+    class="field-sizing-content min-h-[52px] w-full flex-1 resize-none rounded-md border border-outline bg-surface px-md py-[11px] text-body-lg placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary focus:outline-none"
+    [value]="question()"
+    (input)="questionChange.emit(box.value)"
+    (keydown.enter)="$event.preventDefault(); asked.emit()"
+  ></textarea>
+  <button
+    type="submit"
+    class="min-h-[52px] rounded-md bg-primary px-xl py-sm text-label-lg text-on-primary hover:bg-primary-container disabled:cursor-default disabled:opacity-60"
+    [disabled]="!canAsk()"
+  >
+    {{ loading() ? 'Looking…' : 'Ask' }}
+  </button>
+</form>

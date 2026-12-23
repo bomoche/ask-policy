@@ -1,0 +1,13 @@
+<div class="flex max-w-[820px] flex-col gap-lg">
+  <p class="rounded-md border border-outline-variant bg-surface-container-low p-md text-pretty sm:p-lg sm:text-body-lg">
+    I couldn't find an answer in your company's policies. It may be in your employment contract instead. Please ask HR.
+  </p>
+  @if (closest().length) {
+    <h2 class="text-title-lg">Closest clauses, which may not be related</h2>
+    <ul class="flex flex-col gap-md sm:gap-lg">
+      @for (source of closest(); track source.id) {
+        <li><app-policy-source [source]="source" /></li>
+      }
+    </ul>
+  }
+</div>
